@@ -1,0 +1,399 @@
+% !TeX program = xelatex
+% PRA-001 项目计划书
+% Compile twice with XeLaTeX from the directory containing this file and fonts/.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=0.82in,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{setspace,titlesec,enumitem,booktabs,tabularx,longtable,array}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{fancyhdr,hyperref,listings,ragged2e,lastpage}
+\IfFileExists{fonts/NotoSansSC-Regular.ttf}{
+  \setmainfont{Noto Sans SC}[Path=fonts/,UprightFont=NotoSansSC-Regular.ttf,BoldFont=NotoSansSC-Bold.ttf,ItalicFont=NotoSansSC-Regular.ttf,BoldItalicFont=NotoSansSC-Bold.ttf]
+  \setsansfont{Noto Sans SC}[Path=fonts/,UprightFont=NotoSansSC-Regular.ttf,BoldFont=NotoSansSC-Bold.ttf]
+}{
+  \setmainfont{Songti SC}
+  \setsansfont{Songti SC}
+}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}}{\setmonofont{Andale Mono}}
+\XeTeXlinebreaklocale ``zh''\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{PRANavy}{HTML}{1F3A5F}
+\definecolor{PRABlue}{HTML}{2E74B5}
+\definecolor{PRADarkBlue}{HTML}{1F4D78}
+\definecolor{PRALightBlue}{HTML}{EAF1F8}
+\definecolor{PRALight}{HTML}{F4F6F9}
+\definecolor{PRAGray}{HTML}{59636E}
+\definecolor{PRABorder}{HTML}{D7DEE8}
+\definecolor{PRARed}{HTML}{9B1C1C}
+\hypersetup{colorlinks=true,linkcolor=PRADarkBlue,urlcolor=PRABlue,pdftitle={PRA-001 项目计划书},pdfauthor={Plain River Analytics}}
+\setstretch{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\sloppy
+\titleformat{\section}{\Large\bfseries\color{PRABlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{PRABlue}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=3pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{PRAGray}\textbf{PLAIN RIVER ANALYTICS} \;|\; PRA-001}
+\rfoot{\small\color{PRAGray}项目计划书 \;|\; v1.0 \;|\; 第 \thepage/{\pageref{LastPage}} 页}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4pt}
+\newtcolorbox{keybox}[1]{colback=PRALightBlue,colframe=PRALightBlue,boxrule=0.3pt,arc=1pt,left=9pt,right=9pt,top=7pt,bottom=7pt,title=#1,fonttitle=\bfseries\color{PRABlue},coltitle=PRABlue}
+\newtcolorbox{riskbox}[1]{colback=red!3,colframe=red!12,boxrule=0.3pt,arc=1pt,left=9pt,right=9pt,top=7pt,bottom=7pt,title=#1,fonttitle=\bfseries\color{PRARed},coltitle=PRARed}
+\newtcolorbox{weekbox}[2]{enhanced,breakable,colback=white,colframe=PRABorder,boxrule=0.55pt,arc=1pt,left=10pt,right=10pt,top=8pt,bottom=8pt,title={#1\hfill\textcolor{PRAGray}{#2}},fonttitle=\bfseries\color{PRANavy},coltitle=PRANavy,colbacktitle=PRALightBlue}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{PRALight},frame=single,rulecolor=\color{PRABorder},xleftmargin=8pt,xrightmargin=8pt,framexleftmargin=5pt,breaklines=true,showstringspaces=false}
+\begin{document}
+
+
+\vspace*{0.35in}\begin{center}
+
+{\large\bfseries\color{PRAGray}PLAIN RIVER ANALYTICS}\par\vspace{0.45in}
+
+{\fontsize{25}{30}\selectfont\bfseries\color{PRANavy}PRA-001 项目计划书}\par\vspace{12pt}
+
+{\Large\bfseries\color{PRABlue}能源市场波动率调整动量策略研究}\par\vspace{7pt}
+
+{\itshape\color{PRAGray}可复现的量化研究与市场风险分析框架}\par\end{center}\vspace{0.38in}
+
+\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.3\textwidth}L{0.64\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{项目信息} & \textbf{内容} \\
+\midrule
+主体 & Plain River Analytics \\
+项目负责人 & Pingchuan Li \\
+项目周期 & 2026年8月17日开始，为期约1.5个月 \\
+研究版 & 2026年9月底 \\
+公开版 & 2026年9月底 \\
+计划投入 & 每周至少20小时 \\
+文档版本 & 1.0 | 2026年8月17日 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{14pt}\begin{keybox}{计划书用途}本计划书用于正式确定PRA-001的业务目的、研究范围、技术搭建计划、每周任务、交付成果、质量控制及工作记录标准。\end{keybox}\clearpage
+
+\section{执行摘要}PRA-001将从零搭建一套端到端、可复现的能源市场量化研究框架。项目的核心问题是：波动率调整和市场状态过滤能否改善能源商品时间序列动量策略的风险调整后表现，并在能源市场突发冲击中控制回撤。
+
+本项目定位为研究与分析产品，而非投资收益承诺。项目将整合数据工程、信号构建、波动率建模、组合模拟、VaR诊断、滚动样本外回测、压力测试、测试、文档及可公开展示的Demo。
+
+\begin{keybox}{核心研究问题}波动率调整和市场状态过滤能否改善能源商品动量策略的风险调整后表现？\end{keybox}
+
+\section{业务与职业价值}PRA-001既是Plain River Analytics的首个正式产品，也是申请量化研究、商品风险、能源分析、市场风险及Risk-IT岗位的作品，并将为后续PRA项目积累可复用组件。\begin{itemize}\item 展示基于Python的量化研究和可复现工程能力。
+\item 把能源市场知识与统计建模、风险控制结合起来。
+\item 形成可用于简历、面试讲解、GitHub作品集和Upwork主页的材料。
+\item 建立可核验的工时、版本历史和独立完成的项目成果。\end{itemize}
+
+\section{目标与研究问题}\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.1\textwidth}L{0.84\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{ID} & \textbf{目标} \\
+\midrule
+O1 & 建立可靠的公开数据管道，并记录连续期货构造和换月规则。 \\
+O2 & 实现预先定义回看窗口下可解释的动量信号。 \\
+O3 & 比较历史、EWMA和GARCH波动率及风险估计。 \\
+O4 & 使用滚动样本外测试评估波动率调整和市场状态过滤。 \\
+O5 & 结合统计不确定性、成本盈亏平衡点和事件归因衡量绩效与风险。 \\
+O6 & 发布可复现、可公开展示的研究包和报告。 \\
+\bottomrule
+\end{tabularx}
+
+\section{项目范围}\subsection{范围内}\begin{itemize}\item 针对少量高流动性能源品种的公开或合法授权日频数据。
+\item 数据验证、收益率与价格变化转换，以及负价格处理。
+\item 比较连续期货构造与换月处理方法，并将期限结构和展期收益与现货或趋势收益分开分析。
+\item 采用预先设定回看窗口的时间序列动量信号。
+\item 历史、EWMA、GARCH波动率模型及波动率调整后的模拟仓位。
+\item 明确比较Buy-and-hold、未调整时间序列动量、波动率调整动量、波动率调整加状态过滤及等风险能源组合。
+\item 滚动样本外回测、交易成本、Bootstrap置信区间、稳定性检验和成本盈亏平衡分析。
+\item 在数据允许的情况下，对2020年负油价和2022年能源冲击进行事件归因。\end{itemize}\subsection{范围外}\begin{itemize}\item 高频交易执行、券商接口或真实自动交易。
+\item 个性化买卖建议或投资顾问服务。
+\item 对盈利或未来表现作出保证。
+\item 使用前雇主的保密数据、代码、仓位、参数或内部流程。
+\item 超出预定义历史、EWMA和简洁GARCH规格的其他模型类别。
+\item 仅为最大化历史回测结果而进行无边界参数搜索。\end{itemize}
+
+\section{数据范围与治理}第一版将根据数据可得性和授权条件选择3至5个高流动性能源品种。候选对象包括WTI原油、Brent原油、天然气、汽油、取暖油及能源行业交易所交易产品。\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.27\textwidth}L{0.67\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{控制项} & \textbf{标准} \\
+\midrule
+数据权利 & 仅使用公开、合法授权、合成或明确获准的数据。 \\
+频率 & v1.0采用日频；不纳入日内数据。 \\
+原始层 & 保存不可修改的原始数据、时间戳和来源说明。 \\
+处理层 & 经验证的日期、价格、收益、标识符和QC标记。 \\
+负价格 & 当对数收益不成立时，使用价格变化或模拟P\&L。 \\
+期货构造 & 记录合约选择、换月日期、调整方法，并检验不同连续序列规则的敏感性。 \\
+收益分解 & 在合约数据允许时，将现货或趋势收益与期限结构及展期收益分开。 \\
+可复现性 & 通过配置驱动流程，并保留环境和版本记录。 \\
+\bottomrule
+\end{tabularx}
+
+\section{从0到1搭建流程}\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{longtable}{L{0.06\textwidth}L{0.18\textwidth}L{0.43\textwidth}L{0.23\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{阶段} & \textbf{搭建阶段} & \textbf{核心工作} & \textbf{退出成果} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{阶段} & \textbf{搭建阶段} & \textbf{核心工作} & \textbf{退出成果} \\
+\midrule
+\endhead
+0 & 项目章程与控制 & 确定研究问题、范围、授权规则、代码仓库、环境和工时模板。 & 正式章程和可运行的空项目。 \\
+1 & 数据基础 & 获取、验证并转换数据；比较连续期货构造与换月规则。 & 清洗数据、换月规范和QC报告。 \\
+2 & 基准信号 & 实现五类预定义策略和外部基准。 & 可比较且未经调参的基准回测。 \\
+3 & 风险引擎 & 实现历史、EWMA、GARCH波动率，并加入VaR与Expected Shortfall。 & 经验证的波动率和风险输出。 \\
+4 & 组合逻辑 & 应用波动率调整、仓位限制和可选市场状态过滤。 & 可比较的策略版本。 \\
+5 & 评估 & 完成滚动测试、Bootstrap推断、成本盈亏平衡、事件归因和稳健性检查。 & 带不确定性和归因的冻结结果。 \\
+6 & 封装发布 & 整理代码、测试、文档、Notebook、报告、截图和发布包。 & 可公开展示的v1.0版本。 \\
+\bottomrule
+\end{longtable}
+
+\section{技术架构}\begin{enumerate}\item 配置层：品种范围、日期、回看窗口、成本、风险目标和输出路径。
+\item 数据层：原始合约、连续序列版本、验证后数据、期限结构字段、元数据和QC标记。
+\item 研究层：信号、波动率模型、市场状态特征和组合规则。
+\item 评估层：滚动回测引擎、成本、指标、VaR回测和压力测试。
+\item 输出层：图表、结果表、Notebook、报告、日志和发布文件。\end{enumerate}
+
+\section{量化研究方法}
+
+\subsection{基准动量}在观察完整样本表现前预先确定信号。候选回看窗口为1、3、6和12个月。所有信号均进行滞后处理，防止未来信息进入组合决策。
+
+\subsection{期货构造与收益分解}比较透明的连续期货和换月规则，包括换月时点及后复权方法。在合约级数据允许时，将现货或趋势收益与期限结构和展期收益分开，避免把表面动量全部归因于价格方向。
+
+\subsection{基准体系}所有结果均与五类预定义基准比较：Buy-and-hold、未调整时间序列动量、波动率调整动量、波动率调整加预定义状态过滤，以及等风险能源组合。各基准采用一致的品种、样本区间和交易成本假设。
+
+\subsection{波动率调整}将基础仓位与滚动历史波动率、EWMA和简洁GARCH模型调整后的仓位进行比较。风险目标和最大仓位在研究前设定。
+
+\subsection{市场状态过滤}评估波动率水平、波动率变化、趋势强度、跨资产相关性和近期回撤等简单、可解释特征，并与无过滤基准比较。
+
+\subsection{评估}衡量年化收益和波动率、Sharpe、Sortino、Calmar、最大回撤、换手率、成本损耗、VaR、Expected Shortfall、突破率、分阶段表现和参数敏感性。对关键绩效差异增加Bootstrap置信区间，评估Sharpe差异及结果稳定性，计算交易成本盈亏平衡点，并对2020年负油价和2022年能源冲击期间的结果进行归因。
+
+\subsection{研究完整性控制}\begin{itemize}\item 采用滚动或扩展窗口评估，而不是仅展示样本内结果。
+\item 在策略表现中计入交易成本和换手率。
+\item 不使用前视数据、不隐含幸存者偏差、不事后重新定义信号。
+\item 记录负面、无效或不稳定结果，而不是删除。
+\item 将模型参数和修改记录在配置文件及变更日志中。\end{itemize}\clearpage
+
+\section{每周任务安排}项目每周只设一个主要里程碑，并以每周至少20小时专业相关项目工作为目标。普通求职时间单独记录，不计入PRA-001项目工时。
+
+\begin{weekbox}{第1周：基础与基准}{8月17-23日}
+
+\textbf{主要里程碑：}建立一个可运行仓库，从公开源数据生成首张基准图。
+
+\textbf{任务}\begin{itemize}\item 确认项目章程、研究问题、范围和公开数据边界。
+\item 创建代码仓库、环境、配置和目录结构。
+\item 确定第一批品种并记录数据权利。
+\item 预先定义五类基准及统一比较规则。
+\item 建立从原始数据到处理数据的获取与质量检查。
+\item 实现一个未经调参的动量基准和一个历史风险指标。\end{itemize}
+
+\textbf{交付物：}可运行仓库、README初稿、数据字典、QC Notebook、基准输出和工时记录。\end{weekbox}
+
+\begin{weekbox}{第2周：数据验证与替代波动率}{8月24-30日}
+
+\textbf{主要里程碑：}形成验证后的v1数据集和经测试的EWMA波动率模块。
+
+\textbf{任务}\begin{itemize}\item 完成来源说明、数据字典和缺失值/异常值处理决定。
+\item 测试在价格为零或负数时仍然有效的数据转换。
+\item 比较连续期货构造、换月时点和调整方式，并准备现货或趋势收益与展期收益分解。
+\item 实现EWMA波动率，并与滚动历史波动率比较。
+\item 为数据和模型输入增加单元测试。
+\item 旅行中安排QC、文档、测试和文献记录；长途驾驶日不安排复杂调试。\end{itemize}
+
+\textbf{交付物：}验证数据v1、EWMA模块、QC报告、测试案例和方法说明。\end{weekbox}
+
+\begin{weekbox}{第3周：策略版本与滚动回测}{8月31日-9月6日}
+
+\textbf{主要里程碑：}形成可比较的基准策略、波动率调整策略和首份样本外结果。
+
+\textbf{任务}\begin{itemize}\item 冻结基准动量定义和信号滞后方式。
+\item 加入波动率调整、风险目标和最大仓位控制。
+\item 实现滚动评估和交易成本。
+\item 计算绩效、回撤、换手率、VaR、Expected Shortfall和突破。
+\item 生成第一份比较表并调查异常。
+\item 在统一样本和成本口径下比较五类预定义基准。\end{itemize}
+
+\textbf{交付物：}策略版本、首份样本外结果表、风险诊断和图表v1。\end{weekbox}
+
+\begin{weekbox}{第4周：验证与研究稿}{9月7-13日}
+
+\textbf{主要里程碑：}形成用于内部审阅和面试准备的研究稿v0.9。
+
+\textbf{任务}\begin{itemize}\item 比较GARCH和较简单波动率估计。
+\item 将一个预定义状态过滤与无过滤基准比较。
+\item 完成分阶段、参数敏感性和压力期检查。
+\item 估计Bootstrap置信区间、Sharpe差异、结果稳定性和交易成本盈亏平衡点。
+\item 对2020年负油价和2022年能源冲击进行绩效归因。
+\item 冻结核心表格和结论，包括较弱或负面结果。
+\item 准备五分钟面试讲解和简历要点草案。\end{itemize}
+
+\textbf{交付物：}研究稿v0.9、模型比较报告、简历可用结论和可复现运行。\end{weekbox}
+
+\begin{weekbox}{第5--7周：文档与公开发布}{9月14-30日}
+
+\textbf{主要里程碑：}形成可公开展示、带版本标签的v1.0及作品集包。
+
+\textbf{任务}\begin{itemize}\item 重构代码、补充测试并清理探索性杂项。
+\item 确认能够干净安装并端到端复现。
+\item 完成README、方法、局限和5-10页报告。
+\item 制作截图、Upwork样例和面试Demo。
+\item 公开前完成隐私、授权和保密信息审查。\end{itemize}
+
+\textbf{交付物：}v1.0标签、公开安全仓库、最终报告、作品集包和归档证据。\end{weekbox}
+
+\subsection{标准每周工时分配}\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.28\textwidth}L{0.1\textwidth}L{0.56\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{工作流} & \textbf{小时} & \textbf{示例} \\
+\midrule
+开发 & 10 & 数据管道、模型、回测引擎、可复用函数 \\
+数据与验证 & 4 & QC、来源检查、转换、核对 \\
+研究与文档 & 3 & 文献、方法说明、README、报告 \\
+测试与报告 & 2 & 单元测试、结果复核、周报 \\
+业务管理 & 1 & 工时、范围复核、归档 \\
+合计 & 20 & 每周最低计划项目投入 \\
+\bottomrule
+\end{tabularx}
+
+\section{交付成果与验收标准}\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{longtable}{L{0.08\textwidth}L{0.28\textwidth}L{0.58\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{ID} & \textbf{交付物} & \textbf{内容} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{ID} & \textbf{交付物} & \textbf{内容} \\
+\midrule
+\endhead
+D1 & 项目章程 & 范围、问题、假设、时间线、控制 \\
+D2 & 数据管道 & 获取、验证、连续期货版本、换月规范、收益分解、QC输出 \\
+D3 & 研究代码库 & 信号、波动率、组合、回测、指标 \\
+D4 & 测试 & 输入检查、单元测试、复现检查 \\
+D5 & 演示Notebook & 端到端公开安全示例 \\
+D6 & 模型比较 & 五类基准、Bootstrap区间、Sharpe稳定性、成本盈亏平衡、事件归因和诊断 \\
+D7 & 研究报告 & 5-10页：方法、结果、局限 \\
+D8 & 作品集包 & README、截图、简历要点、面试故事 \\
+D9 & 业务记录 & 工时、周报、版本历史、归档 \\
+\bottomrule
+\end{longtable}
+
+\subsection{验收标准}\begin{itemize}\item 可复现：干净环境可按文档执行核心流程，无需手工修补。
+\item 可核验：输入、配置、假设和修改均有记录。
+\item 方法可靠：包含样本外评估、预定义基准、统计不确定性、成本和偏差控制。
+\item 公开安全：不含保密或未经授权的数据、代码、参数和流程。
+\item 有决策价值：解释调整何时有效、失效或不稳定。
+\item 可用于作品集：读者可理解问题、方法、发现、局限和使用方式。\end{itemize}
+
+\section{风险与应对}\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.28\textwidth}L{0.66\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{风险} & \textbf{应对} \\
+\midrule
+数据授权或可得性 & 使用书面记录的备用品种集，并保存来源条款和日期。 \\
+连续期货伪影 & 记录换月方法，并在适当情况下与可投资替代品比较。 \\
+过拟合 & 预定义信号、限制参数，并使用滚动测试和基准。 \\
+旅行打断 & 旅行中安排QC、文档和测试；复杂建模留给稳定工作日。 \\
+范围膨胀 & 冻结v1.0范围；新增品种或模型进入待办。 \\
+结果较弱 & 如实报告无效结果，并强调方法与风险诊断价值。 \\
+\bottomrule
+\end{tabularx}
+
+\section{保密、伦理与使用边界}\begin{riskbox}{不可突破的边界}PRA-001不得使用、重建、披露或模仿任何前雇主的保密代码、文件、数据集、仓位、模型参数、内部报告或非公开流程。\end{riskbox}\begin{itemize}\item 所有分析代码均为PRA-001独立编写。
+\item 仅可使用公开、合法授权、合成或明确获准的数据。
+\item 本项目用于教育和分析，不提供个性化投资建议。
+\item 回测将明确标注为假设结果，不作为未来表现。
+\item 公开结果将包含假设、成本、局限和已知失效情形。\end{itemize}
+
+\section{工作记录与证据}项目记录应与实际工作同步维护。每条记录应包含日期、起止时间、工作流、任务、输出路径或提交、发现的问题和下一步。每周总结应将记录工时与实际成果对应起来。
+
+\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.25\textwidth}L{0.69\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{字段} & \textbf{填写要求} \\
+\midrule
+日期 & YYYY-MM-DD \\
+时间 & 起止时间；不含休息 \\
+工作流 & 开发、数据、研究、测试、管理 \\
+证据 & 提交、文件、Notebook、图表、报告章节 \\
+下一步 & 明确的下一项任务 \\
+\bottomrule
+\end{tabularx}
+
+\section{发布与求职输出}\begin{keybox}{简历要点草案}独立开发Python能源期货量化研究框架，以明确换月规则和收益分解比较五类组合基准，并完成滚动样本外测试、Bootstrap推断、事件归因及成本约束下的风险诊断。\end{keybox}\clearpage
+
+\section{附录A：代码仓库结构}\begin{lstlisting}
+pra-001-energy-momentum/
+  README.md
+  pyproject.toml
+  environment.yml
+  configs/baseline.yaml
+  data/raw/
+  data/processed/
+  data/metadata/
+  src/pra001/data.py
+  src/pra001/quality.py
+  src/pra001/signals.py
+  src/pra001/volatility.py
+  src/pra001/portfolio.py
+  src/pra001/backtest.py
+  src/pra001/risk.py
+  src/pra001/reporting.py
+  notebooks/
+  tests/
+  reports/
+  outputs/
+  logs/
+\end{lstlisting}
+
+\section{附录B：完成定义}\begin{itemize}\item 流程可以从文档化输入运行到最终输出。
+\item 核心函数具有测试和明确的失败行为。
+\item 所有结果均可追溯到配置、数据版本和代码提交。
+\item 报告区分样本内、样本外和假设结果。
+\item 假设、交易成本、局限和数据权利均已记录。
+\item 公开前检查确认不含保密或未经授权的材料。
+\item 发布内容包含README、环境、测试、Notebook、报告和版本标签。\end{itemize}
+
+\section{批准与变更控制}本计划书定义PRA-001 v1.0。对品种范围、模型类别、数据来源、发布范围或发布日期的重大扩展，必须在实施前记录于变更日志。
+
+\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.28\textwidth}L{0.66\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{字段} & \textbf{内容} \\
+\midrule
+编制 & Pingchuan Li | Plain River Analytics \\
+文档日期 & 2026年8月17日 \\
+项目状态 & 已启动 \\
+下次审查 & 2026年8月21日 \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

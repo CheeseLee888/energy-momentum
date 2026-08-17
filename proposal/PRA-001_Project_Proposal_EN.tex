@@ -1,0 +1,399 @@
+% !TeX program = xelatex
+% PRA-001 Project Proposal
+% Compile twice with XeLaTeX from the directory containing this file and fonts/.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=0.82in,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{setspace,titlesec,enumitem,booktabs,tabularx,longtable,array}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{fancyhdr,hyperref,listings,ragged2e,lastpage}
+\IfFileExists{fonts/NotoSansSC-Regular.ttf}{
+  \setmainfont{Noto Sans SC}[Path=fonts/,UprightFont=NotoSansSC-Regular.ttf,BoldFont=NotoSansSC-Bold.ttf,ItalicFont=NotoSansSC-Regular.ttf,BoldItalicFont=NotoSansSC-Bold.ttf]
+  \setsansfont{Noto Sans SC}[Path=fonts/,UprightFont=NotoSansSC-Regular.ttf,BoldFont=NotoSansSC-Bold.ttf]
+}{
+  \setmainfont{Songti SC}
+  \setsansfont{Songti SC}
+}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}}{\setmonofont{Andale Mono}}
+
+\definecolor{PRANavy}{HTML}{1F3A5F}
+\definecolor{PRABlue}{HTML}{2E74B5}
+\definecolor{PRADarkBlue}{HTML}{1F4D78}
+\definecolor{PRALightBlue}{HTML}{EAF1F8}
+\definecolor{PRALight}{HTML}{F4F6F9}
+\definecolor{PRAGray}{HTML}{59636E}
+\definecolor{PRABorder}{HTML}{D7DEE8}
+\definecolor{PRARed}{HTML}{9B1C1C}
+\hypersetup{colorlinks=true,linkcolor=PRADarkBlue,urlcolor=PRABlue,pdftitle={PRA-001 Project Proposal},pdfauthor={Plain River Analytics}}
+\setstretch{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\sloppy
+\titleformat{\section}{\Large\bfseries\color{PRABlue}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{PRABlue}}{\thesubsection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{16pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=3pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{PRAGray}\textbf{PLAIN RIVER ANALYTICS} \;|\; PRA-001}
+\rfoot{\small\color{PRAGray}Project Proposal \;|\; v1.0 \;|\; Page \thepage/{\pageref{LastPage}} }
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4pt}
+\newtcolorbox{keybox}[1]{colback=PRALightBlue,colframe=PRALightBlue,boxrule=0.3pt,arc=1pt,left=9pt,right=9pt,top=7pt,bottom=7pt,title=#1,fonttitle=\bfseries\color{PRABlue},coltitle=PRABlue}
+\newtcolorbox{riskbox}[1]{colback=red!3,colframe=red!12,boxrule=0.3pt,arc=1pt,left=9pt,right=9pt,top=7pt,bottom=7pt,title=#1,fonttitle=\bfseries\color{PRARed},coltitle=PRARed}
+\newtcolorbox{weekbox}[2]{enhanced,breakable,colback=white,colframe=PRABorder,boxrule=0.55pt,arc=1pt,left=10pt,right=10pt,top=8pt,bottom=8pt,title={#1\hfill\textcolor{PRAGray}{#2}},fonttitle=\bfseries\color{PRANavy},coltitle=PRANavy,colbacktitle=PRALightBlue}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{PRALight},frame=single,rulecolor=\color{PRABorder},xleftmargin=8pt,xrightmargin=8pt,framexleftmargin=5pt,breaklines=true,showstringspaces=false}
+\begin{document}
+
+
+\vspace*{0.35in}\begin{center}
+
+{\large\bfseries\color{PRAGray}PLAIN RIVER ANALYTICS}\par\vspace{0.45in}
+
+{\fontsize{25}{30}\selectfont\bfseries\color{PRANavy}PRA-001 Project Proposal}\par\vspace{12pt}
+
+{\Large\bfseries\color{PRABlue}Volatility-Scaled Momentum in Energy Markets}\par\vspace{7pt}
+
+{\itshape\color{PRAGray}A reproducible quantitative research and market-risk framework}\par\end{center}\vspace{0.38in}
+
+\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.3\textwidth}L{0.64\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{Project Information} & \textbf{Details} \\
+\midrule
+Organization & Plain River Analytics \\
+Project Lead & Pingchuan Li \\
+Project Period & Starting August 17, 2026; approximately 1.5 months \\
+Research Release & End of September 2026 \\
+Public Release & End of September 2026 \\
+Planned Effort & Minimum 20 hours per week \\
+Document Version & 1.0 | August 17, 2026 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{14pt}\begin{keybox}{Proposal Purpose}This proposal establishes the business purpose, research scope, technical build plan, weekly work program, deliverables, quality controls, and recordkeeping standards for PRA-001.\end{keybox}\clearpage
+
+\section{Executive Summary}PRA-001 will build an end-to-end, reproducible quantitative research framework for evaluating time-series momentum strategies in energy markets. The central question is whether volatility scaling and market-regime filters can improve risk-adjusted performance while limiting drawdowns during abrupt energy-market shocks.
+
+The project is a research and analytics product rather than a promise of investment performance. It combines data engineering, signal construction, volatility modeling, portfolio simulation, VaR diagnostics, walk-forward backtesting, stress analysis, testing, documentation, and a public-safe demonstration.
+
+\begin{keybox}{Primary Research Question}Can volatility scaling and market-regime filters improve the risk-adjusted performance of energy commodity momentum strategies?\end{keybox}
+
+\section{Business and Career Rationale}PRA-001 creates a credible first product for Plain River Analytics and a portfolio asset for quantitative research, commodity risk, energy analytics, market risk, and risk-technology roles. It also creates reusable components for future PRA projects.\begin{itemize}\item Demonstrate Python-based quantitative research and reproducible engineering.
+\item Connect energy-market knowledge with statistical modeling and risk control.
+\item Produce evidence for a resume, interview walkthrough, GitHub portfolio, and Upwork profile.
+\item Establish auditable work records, version history, and independently created deliverables.\end{itemize}
+
+\section{Objectives and Research Questions}\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.1\textwidth}L{0.84\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{ID} & \textbf{Objective} \\
+\midrule
+O1 & Build a reliable public-data pipeline with documented continuous-futures and roll conventions. \\
+O2 & Implement transparent momentum signals across predefined lookback horizons. \\
+O3 & Compare historical, EWMA, and GARCH volatility and risk estimates. \\
+O4 & Evaluate volatility scaling and regime filters using walk-forward tests. \\
+O5 & Measure performance and risk with statistical uncertainty, cost break-even, and event attribution. \\
+O6 & Publish a reproducible, public-safe research package and report. \\
+\bottomrule
+\end{tabularx}
+
+\section{Project Scope}\subsection{In Scope}\begin{itemize}\item Public or properly licensed daily data for a limited set of liquid energy instruments.
+\item Data validation, return and price-change transformations, and negative-price handling.
+\item Comparison of continuous-futures construction and roll methods; analysis of term structure and roll yield separately from spot or trend return.
+\item Time-series momentum signals with predefined lookback windows.
+\item Historical, EWMA, and GARCH volatility models and volatility-scaled exposures.
+\item Explicit comparison with buy-and-hold, unscaled time-series momentum, volatility-scaled momentum, volatility-scaled momentum plus regime filtering, and an equal-risk energy portfolio.
+\item Walk-forward backtests, transaction costs, bootstrap confidence intervals, stability tests, and cost break-even analysis.
+\item Event attribution for the 2020 negative-price episode and the 2022 energy shock where data permit.\end{itemize}\subsection{Out of Scope}\begin{itemize}\item High-frequency execution, broker integration, or live automated trading.
+\item Personalized buy/sell recommendations or investment-adviser services.
+\item Claims of guaranteed profitability or future performance.
+\item Use of employer-confidential data, code, positions, parameters, or internal workflows.
+\item Additional model families beyond the predefined historical, EWMA, and parsimonious GARCH specifications.
+\item Unbounded parameter searches designed only to maximize a backtest result.\end{itemize}
+
+\section{Data Universe and Governance}The initial universe will contain three to five liquid energy instruments, selected according to data availability and licensing. Candidate exposures include WTI crude oil, Brent crude oil, natural gas, gasoline, heating oil, and energy-sector exchange-traded products.\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.27\textwidth}L{0.67\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{Control} & \textbf{Standard} \\
+\midrule
+Source rights & Public, properly licensed, synthetic, or explicitly authorized data only. \\
+Frequency & Daily for v1.0; intraday data excluded. \\
+Raw layer & Immutable source extracts with timestamps and source notes. \\
+Processed layer & Validated dates, prices, returns, identifiers, and QC flags. \\
+Negative prices & Use price changes or simulated P\&L where log returns are invalid. \\
+Futures construction & Document contract selection, roll dates, adjustment method, and sensitivity to alternative continuous-series conventions. \\
+Return decomposition & Separate spot or trend return from term-structure and roll-yield effects where contract data permit. \\
+Reproducibility & Configuration-driven pipeline with environment and version records. \\
+\bottomrule
+\end{tabularx}
+
+\section{Zero-to-One Build Process}\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{longtable}{L{0.06\textwidth}L{0.18\textwidth}L{0.43\textwidth}L{0.23\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{Stage} & \textbf{Build Stage} & \textbf{Core Work} & \textbf{Exit Artifact} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{Stage} & \textbf{Build Stage} & \textbf{Core Work} & \textbf{Exit Artifact} \\
+\midrule
+\endhead
+0 & Charter and controls & Freeze research question, scope, licensing rules, repository, environment, and work-log templates. & Approved charter and runnable empty project. \\
+1 & Data foundation & Acquire, validate, and transform data; compare continuous-futures and roll conventions. & Clean dataset, roll specification, and QC report. \\
+2 & Baseline signal & Implement the five predefined strategy and external benchmarks. & Comparable untuned benchmark backtests. \\
+3 & Risk engine & Implement historical, EWMA, and GARCH volatility; add VaR and Expected Shortfall. & Validated volatility and risk outputs. \\
+4 & Portfolio logic & Apply volatility scaling, exposure limits, and optional regime filters. & Comparable strategy variants. \\
+5 & Evaluation & Run walk-forward tests, bootstrap inference, cost break-even, event attribution, and robustness checks. & Frozen results with uncertainty and attribution. \\
+6 & Packaging & Clean code, tests, documentation, notebook, report, screenshots, and release archive. & Public-safe v1.0 release. \\
+\bottomrule
+\end{longtable}
+
+\section{Technical Architecture}\begin{enumerate}\item Configuration layer: instrument universe, dates, lookbacks, costs, risk target, and output paths.
+\item Data layer: raw contracts, continuous-series variants, validated datasets, term-structure fields, metadata, and QC flags.
+\item Research layer: signals, volatility models, regime features, and portfolio rules.
+\item Evaluation layer: walk-forward engine, costs, metrics, VaR backtests, and stress tests.
+\item Output layer: charts, result tables, notebooks, report, logs, and release artifacts.\end{enumerate}
+
+\section{Quantitative Methodology}
+
+\subsection{Baseline Momentum}Specify signals before observing full-sample performance. Candidate lookbacks are 1, 3, 6, and 12 months. Lag signals to prevent future information from entering portfolio decisions.
+
+\subsection{Futures Construction and Return Decomposition}Compare transparent continuous-futures and roll conventions, including roll timing and back-adjustment choices. Where contract-level data permit, separate spot or trend return from term-structure and roll-yield contributions so that apparent momentum is not attributed solely to price direction.
+
+\subsection{Benchmark Set}Report all results against five predefined comparators: buy-and-hold; unscaled time-series momentum; volatility-scaled momentum; volatility-scaled momentum plus the predefined regime filter; and an equal-risk energy portfolio. Apply consistent instruments, sample periods, and transaction-cost assumptions.
+
+\subsection{Volatility Scaling}Compare baseline exposure with rolling historical, EWMA, and parsimonious GARCH volatility estimates. Configure risk targets and maximum exposures in advance.
+
+\subsection{Market-Regime Filters}Evaluate simple, interpretable features such as volatility level, volatility change, trend strength, cross-asset correlation, and recent drawdown against an unfiltered benchmark.
+
+\subsection{Evaluation}Measure annualized return and volatility, Sharpe, Sortino, Calmar, maximum drawdown, turnover, cost drag, VaR, Expected Shortfall, exception rate, subperiod behavior, and parameter sensitivity. Add bootstrap confidence intervals for key performance differences, assess Sharpe differences and result stability, calculate the transaction-cost break-even point, and attribute results during the 2020 negative-price episode and 2022 energy shock.
+
+\subsection{Research Integrity Controls}\begin{itemize}\item Use walk-forward or expanding-window evaluation instead of a single in-sample result.
+\item Include transaction costs and turnover in reported strategy performance.
+\item Prohibit look-ahead data, silent survivorship assumptions, and retrospective signal relabeling.
+\item Document negative, null, or unstable results rather than discarding them.
+\item Record model parameters and revisions in configuration and change logs.\end{itemize}\clearpage
+
+\section{Weekly Work Plan}The plan uses one primary milestone per week and maintains a minimum target of 20 degree-related project hours. General job searching is tracked separately and is not included in PRA-001 project hours.
+
+\begin{weekbox}{Week 1: Foundation and Baseline}{August 17-23}
+
+\textbf{Primary milestone: }A runnable repository that turns public source data into the first baseline chart.
+
+\textbf{Tasks}\begin{itemize}\item Approve the charter, research question, scope, and public-data boundary.
+\item Create repository, environment, configuration, and directory structure.
+\item Select the initial instrument universe and document data rights.
+\item Predefine the five-strategy benchmark set and common comparison rules.
+\item Build raw-to-processed ingestion and data-quality checks.
+\item Implement one untuned momentum baseline and one historical risk measure.\end{itemize}
+
+\textbf{Deliverables: }Runnable repository; README draft; data dictionary; QC notebook; baseline output; work log.\end{weekbox}
+
+\begin{weekbox}{Week 2: Data Validation and Alternative Volatility}{August 24-30}
+
+\textbf{Primary milestone: }A validated v1 dataset and tested EWMA volatility module.
+
+\textbf{Tasks}\begin{itemize}\item Complete source notes, data dictionary, and missing/outlier decisions.
+\item Test transformations that remain valid when prices are zero or negative.
+\item Compare continuous-futures construction, roll timing, and adjustment choices; prepare spot/trend and roll-yield decomposition.
+\item Implement EWMA volatility and compare it with rolling historical volatility.
+\item Add unit tests for data and model inputs.
+\item Use travel-compatible blocks for QC, documentation, tests, and literature notes; avoid complex debugging on long driving days.\end{itemize}
+
+\textbf{Deliverables: }Validated dataset v1; EWMA module; QC report; test cases; methodology notes.\end{weekbox}
+
+\begin{weekbox}{Week 3: Strategy Variants and Walk-Forward Engine}{August 31-September 6}
+
+\textbf{Primary milestone: }Comparable baseline and volatility-scaled strategies with first out-of-sample results.
+
+\textbf{Tasks}\begin{itemize}\item Freeze the baseline momentum definition and signal lag.
+\item Add volatility scaling, risk target, and maximum exposure controls.
+\item Implement walk-forward evaluation and transaction costs.
+\item Calculate performance, drawdown, turnover, VaR, Expected Shortfall, and exceptions.
+\item Create the first comparison table and investigate anomalies.
+\item Compare all five predefined benchmarks on a common sample and cost basis.\end{itemize}
+
+\textbf{Deliverables: }Strategy variants; first out-of-sample table; risk diagnostics; chart set v1.\end{weekbox}
+
+\begin{weekbox}{Week 4: Validation and Research Draft}{September 7-13}
+
+\textbf{Primary milestone: }A research draft v0.9 suitable for internal review and interview preparation.
+
+\textbf{Tasks}\begin{itemize}\item Compare GARCH with simpler volatility estimates.
+\item Evaluate one predefined regime filter against the unfiltered baseline.
+\item Run subperiod, parameter-sensitivity, and stress-period checks.
+\item Estimate bootstrap confidence intervals, Sharpe differences, stability, and transaction-cost break-even points.
+\item Attribute performance during the 2020 negative-price episode and 2022 energy shock.
+\item Freeze core tables and conclusions, including weak or negative results.
+\item Prepare a five-minute interview walkthrough and draft resume bullet.\end{itemize}
+
+\textbf{Deliverables: }Research draft v0.9; model-comparison report; resume-ready findings; reproducible run.\end{weekbox}
+
+\begin{weekbox}{Weeks 5--7: Documentation and Public Release}{September 14-30}
+
+\textbf{Primary milestone: }A public-safe, tagged v1.0 release and portfolio package.
+
+\textbf{Tasks}\begin{itemize}\item Refactor code, expand tests, and remove exploratory clutter.
+\item Confirm clean installation and end-to-end reproducibility.
+\item Finalize README, methodology, limitations, and a 5-10 page report.
+\item Create screenshots, an Upwork sample, and an interview demo.
+\item Complete privacy, licensing, and confidential-information review before publication.\end{itemize}
+
+\textbf{Deliverables: }Tagged v1.0; public-safe repository; final report; portfolio package; archived evidence.\end{weekbox}
+
+\subsection{Standard Weekly Hour Allocation}\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.28\textwidth}L{0.1\textwidth}L{0.56\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{Workstream} & \textbf{Hours} & \textbf{Examples} \\
+\midrule
+Development & 10 & Data pipeline, models, backtest engine, reusable functions \\
+Data and validation & 4 & QC, source checks, transformations, reconciliation \\
+Research and documentation & 3 & Literature, methodology notes, README, report \\
+Testing and reporting & 2 & Unit tests, result review, weekly report \\
+Business administration & 1 & Work logs, scope review, archive \\
+Total & 20 & Minimum planned weekly project effort \\
+\bottomrule
+\end{tabularx}
+
+\section{Deliverables and Acceptance Criteria}\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{longtable}{L{0.08\textwidth}L{0.28\textwidth}L{0.58\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{ID} & \textbf{Deliverable} & \textbf{Contents} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{ID} & \textbf{Deliverable} & \textbf{Contents} \\
+\midrule
+\endhead
+D1 & Project charter & Scope, question, assumptions, schedule, controls \\
+D2 & Data pipeline & Ingestion, validation, continuous-futures variants, roll specification, return decomposition, QC outputs \\
+D3 & Research library & Signals, volatility, portfolio, backtest, metrics \\
+D4 & Tests & Input checks, unit tests, reproducibility checks \\
+D5 & Demonstration notebook & End-to-end public-safe example \\
+D6 & Model comparison & Five benchmarks, bootstrap intervals, Sharpe stability, cost break-even, event attribution, diagnostics \\
+D7 & Research report & 5-10 pages: methods, results, limitations \\
+D8 & Portfolio package & README, screenshots, resume bullet, interview story \\
+D9 & Business records & Work logs, weekly reports, version history, archive \\
+\bottomrule
+\end{longtable}
+
+\subsection{Acceptance Criteria}\begin{itemize}\item Reproducible: a clean environment executes the documented core workflow without manual repair.
+\item Auditable: inputs, configurations, assumptions, and changes are recorded.
+\item Methodologically sound: out-of-sample evaluation, predefined benchmarks, statistical uncertainty, costs, and bias controls are present.
+\item Public-safe: no confidential or unauthorized data, code, parameters, or workflows.
+\item Decision-useful: results explain when and why adjustments help, fail, or become unstable.
+\item Portfolio-ready: a reader can understand the problem, method, findings, limitations, and usage.\end{itemize}
+
+\section{Risks and Mitigations}\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.28\textwidth}L{0.66\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{Risk} & \textbf{Mitigation} \\
+\midrule
+Data licensing or availability & Use a documented fallback instrument set and preserve source terms and dates. \\
+Continuous-futures artifacts & Document roll methodology and compare with investable proxies where appropriate. \\
+Overfitting & Predefine signals, constrain parameters, and use walk-forward tests and benchmarks. \\
+Travel interruption & Schedule QC, documentation, and tests during travel; reserve complex modeling for stable workdays. \\
+Scope expansion & Freeze v1.0 scope and move additional assets or models to the backlog. \\
+Weak findings & Report null results and emphasize methodological learning and risk diagnostics. \\
+\bottomrule
+\end{tabularx}
+
+\section{Confidentiality, Ethics, and Use Boundaries}\begin{riskbox}{Non-Negotiable Boundary}PRA-001 will not use, reconstruct, disclose, or imitate any former employer's confidential code, files, datasets, positions, model parameters, internal reports, or nonpublic workflows.\end{riskbox}\begin{itemize}\item All analytical code will be independently written for PRA-001.
+\item Only public, properly licensed, synthetic, or explicitly authorized data may be used.
+\item The project is educational and analytical; it does not provide personalized investment advice.
+\item Backtests will be labeled hypothetical and will not be presented as future performance.
+\item Published results will include assumptions, costs, limitations, and known failure modes.\end{itemize}
+
+\section{Work Records and Evidence}Project records will be maintained contemporaneously. Each entry should identify date, start and end time, workstream, task, output path or commit, issues found, and next action. Weekly summaries should reconcile logged hours with actual artifacts.
+
+\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.25\textwidth}L{0.69\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{Field} & \textbf{Required Entry} \\
+\midrule
+Date & YYYY-MM-DD \\
+Time & Start-end; breaks excluded \\
+Workstream & Development, data, research, testing, administration \\
+Evidence & Commit, file, notebook, chart, report section \\
+Next action & Concrete next task \\
+\bottomrule
+\end{tabularx}
+
+\section{Publication and Career Outputs}\begin{keybox}{Draft Resume Bullet}Developed an independent Python energy-futures research framework comparing five portfolio benchmarks with documented roll conventions, return decomposition, walk-forward testing, bootstrap inference, event attribution, and cost-aware risk diagnostics.\end{keybox}\clearpage
+
+\section{Appendix A: Repository Structure}\begin{lstlisting}
+pra-001-energy-momentum/
+  README.md
+  pyproject.toml
+  environment.yml
+  configs/baseline.yaml
+  data/raw/
+  data/processed/
+  data/metadata/
+  src/pra001/data.py
+  src/pra001/quality.py
+  src/pra001/signals.py
+  src/pra001/volatility.py
+  src/pra001/portfolio.py
+  src/pra001/backtest.py
+  src/pra001/risk.py
+  src/pra001/reporting.py
+  notebooks/
+  tests/
+  reports/
+  outputs/
+  logs/
+\end{lstlisting}
+
+\section{Appendix B: Definition of Done}\begin{itemize}\item The pipeline executes from documented inputs to final outputs.
+\item Core functions have tests and defined failure behavior.
+\item All results can be traced to a configuration, dataset version, and code commit.
+\item The report distinguishes in-sample, out-of-sample, and hypothetical results.
+\item Assumptions, transaction costs, limitations, and data rights are documented.
+\item A public review confirms that no confidential or unauthorized material is present.
+\item The release includes README, environment, tests, notebook, report, and version tag.\end{itemize}
+
+\section{Approval and Change Control}This proposal defines PRA-001 version 1.0. Any material expansion in asset universe, model family, data source, publication scope, or release date must be recorded in the change log before implementation.
+
+\par\medskip
+\rowcolors{2}{white}{PRALight}
+\begin{tabularx}{\textwidth}{L{0.28\textwidth}L{0.66\textwidth}}
+\toprule
+\rowcolor{PRALightBlue}
+\textbf{Field} & \textbf{Details} \\
+\midrule
+Prepared by & Pingchuan Li | Plain River Analytics \\
+Document date & August 17, 2026 \\
+Project status & Initiated \\
+Next review & August 21, 2026 \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

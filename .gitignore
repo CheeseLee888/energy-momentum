@@ -1,0 +1,9 @@
+.DS_Store
+
+*.aux
+*.log
+*.out
+*.xdv
+*.fls
+*.pdf
+*.fdb_latexmk
